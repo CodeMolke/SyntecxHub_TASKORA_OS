@@ -1,8 +1,8 @@
 # TASKORA — Personal Productivity Workspace
 
-An original, frontend-only task manager built for **SyntecxHub Project 1** by Shubham Molke.
+An original, local-first task manager built for **SyntecxHub Project 1** by Shubham Molke.
 
-TASKORA turns the basic to-do list requirements into a responsive command center: an overview, task editor, Kanban workflow, calendar, focus studio and analytics. There are no API keys, frameworks, network requests or package installation required.
+TASKORA turns the basic to-do list requirements into a responsive command center: an overview, task editor, Kanban workflow, calendar, focus studio and analytics. Guest mode uses browser storage. Optional Google sign-in connects to Firebase Authentication and Cloud Firestore.
 
 ## Run locally
 
@@ -30,9 +30,11 @@ The included sample tasks are demonstration data. Open **Settings → Remove sam
 - Responsive sidebar and dark/light appearance.
 - Browser localStorage persistence and JSON backup import/export.
 
-## Deploy to Vercel
+## Firebase Hosting
 
-Push the extracted files to a new GitHub repository (suggested name: `SyntecxHub_TASKORA`). Import it in Vercel, choose **Other** as the framework preset, leave build command blank, and serve the project root containing `index.html`. No build step, environment variables, or backend are needed.
+Enable Google in Authentication ? Sign-in method and authorize your hosting domain. Use the matching Firebase web configuration in firebase-config.json. For a different project, update .firebaserc as well. Never add service account credentials to the public files.
+
+Run **node tests/smoke.mjs** and **node tests/cloud.mjs**. Run **firebase deploy --only firestore:rules,hosting** from the project root. The build script copies the five public files to dist.
 
 ## Project structure
 
@@ -45,7 +47,9 @@ Push the extracted files to a new GitHub repository (suggested name: `SyntecxHub
 
 Task fields: title, notes, category, priority, deadline, status, subtasks, createdAt and completedAt.
 
-All data stays in the current browser storage. Different browsers, devices and origins have independent workspaces. Export a backup before deleting browser storage or moving devices. There is no login, cloud sync, or server-side database.
+Settings ? Sign in with Google opens a private workspace. On first sign-in choose to copy this browser's workspace or start empty. Guest workspaces are specific to the origin. To migrate from localhost, export there and import into an empty cloud workspace on the hosted site. Import replaces the active workspace.
+
+Each account uses one Firestore document at workspaces/{uid}. The app limits the JSON payload to 950,000 bytes. Wait for Synced before closing the tab. Cloud edits are held in memory while offline. If two devices edit concurrently, export your draft before loading the cloud version. Sign out to return to local data. The cloud test uses a simulated Firestore client.
 
 The timer calculates the remaining time using its end timestamp, so the countdown can recover after a page reload. A session whose deadline passes while the page is closed is recorded when the application is reopened. The app does not send background system notifications.
 

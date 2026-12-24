@@ -17,3 +17,7 @@ desktop.ini
 
 # Personal TASKORA exports
 taskora-backup-*.json
+
+# Firebase Hosting cache and generated site
+.firebase/
+/dist/
