@@ -3,41 +3,49 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c100f">
 <meta name="description" content="TASKORA — Your personal command center for tasks, focus and progress.">
+<link rel="icon" type="image/png" sizes="48x48" href="taskora-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="taskora-180.png">
+<link rel="icon" type="image/png" sizes="512x512" href="taskora-512.png">
 <title>TASKORA — Focus on what matters</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div class="app">
 <aside class="sidebar" id="sidebar">
-<a class="brand" href="#overview" aria-label="Taskora home"><span class="brandmark"><i></i><i></i><i></i></span><span>TASKORA<small>PERSONAL WORKSPACE</small></span></a>
+<a class="brand" href="#overview" aria-label="Taskora home"><img class="brand-icon" src="taskora-180.png" width="44" height="44" alt=""><span>TASKORA<small>PERSONAL WORKSPACE</small></span></a>
 <button class="workspace" id="workspaceBtn"><span class="avatar">S</span><span><strong>My workspace</strong><small>Personal · Local</small></span><span class="right">⌄</span></button>
 <nav aria-label="Main navigation">
 <div class="nav-label">WORKSPACE</div>
-<button class="nav active" data-view="overview"><span class="ico">◈</span> Overview</button>
-<button class="nav" data-view="tasks"><span class="ico">☷</span> All tasks <span id="taskCount" class="nav-count">0</span></button>
-<button class="nav" data-view="board"><span class="ico">▥</span> Kanban board</button>
-<button class="nav" data-view="calendar"><span class="ico">▦</span> Calendar</button>
-<button class="nav" data-view="focus"><span class="ico">◎</span> Focus studio</button>
-<button class="nav" data-view="analytics"><span class="ico">▥</span> Analytics</button>
+<button class="nav active" data-view="overview"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg> Overview</button>
+<button class="nav" data-view="tasks"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l2 2 4-5M12 6h9M3 15l2 2 4-5M12 15h9"/></svg> All tasks <span id="taskCount" class="nav-count">0</span></button>
+<button class="nav" data-view="targets"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 .01 0M12 7a5 5 0 1 0 .01 0M12 12l8-8M18 6V2M18 6h4"/></svg> Targets</button>
+<button class="nav" data-view="board"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3zM9 4v16M15 4v16"/></svg> Kanban board</button>
+<button class="nav" data-view="calendar"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v16H3zM7 3v4M17 3v4M3 10h18M8 15h2M14 15h2"/></svg> Calendar</button>
+<button class="nav" data-view="focus"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a8 8 0 1 0 .01 0M10 2h4M18 7l2-2M12 13l3-4"/></svg> Focus studio</button>
+<button class="nav" data-view="prep"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5zM6 10v6q6 5 12 0v-6M22 8v7"/></svg> Placement prep</button>
+<button class="nav" data-view="analytics"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M12 20V4M20 20v-7"/></svg> Analytics</button>
 <div class="nav-label categories-label">COLLECTIONS</div>
 <div id="categoryNav"></div>
-<button class="nav" id="addCategory"><span class="ico">＋</span> New collection</button>
+<button class="nav" id="addCategory"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg> New collection</button>
 </nav>
 <div class="sidebar-bottom">
 <div class="local"><span class="status-dot"></span> Saved on this device</div>
-<button class="nav" data-view="settings"><span class="ico">⚙</span> Settings</button>
-<button class="nav" id="themeBtn"><span class="ico">◐</span> <span id="themeText">Light mode</span></button>
+<button class="nav" data-view="settings"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5a2 2 0 1 0 .01 0M9 15a2 2 0 1 0 .01 0"/></svg> Settings</button>
+<button class="nav" id="themeBtn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 .01 0M12 2v20M9 4v16M6 6v12"/></svg> <span id="themeText">Light mode</span></button>
 <div class="foot-brand">Made by Shubham Molke <span>✳</span></div>
 </div>
 </aside>
 <main class="main">
-<header class="topbar"><div class="breadcrumb"><button class="icon-btn mobile-menu" id="menuBtn" aria-label="Open navigation">☰</button><span>Workspace</span><span class="muted">/</span><strong id="crumb">Overview</strong></div><div class="top-actions"><button id="searchBtn" class="search-button"><span>⌕</span><span class="search-label">Search anything</span><kbd>Ctrl K</kbd></button><button class="icon-btn" id="helpBtn" aria-label="Keyboard shortcuts" title="Keyboard shortcuts">?</button><button class="primary compact" id="newTask"><span>＋</span> <span>New task</span></button></div></header>
+<header class="topbar"><div class="breadcrumb"><button class="icon-btn mobile-menu" id="menuBtn" aria-label="Open navigation"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><button class="mobile-brand" data-view="overview" aria-label="Taskora home"><img class="brand-icon" src="taskora-180.png" width="36" height="36" alt=""></button><span>Workspace</span><span class="muted">/</span><strong id="crumb">Overview</strong></div><div class="top-actions"><button aria-label="Search tasks" id="searchBtn" class="search-button"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3a7 7 0 1 0 .01 0M15 15l6 6"/></svg><span class="search-label">Search anything</span><kbd>Ctrl K</kbd></button><button class="icon-btn" id="helpBtn" aria-label="Keyboard shortcuts" title="Keyboard shortcuts">?</button><button class="primary compact" aria-label="New task" id="newTask"><span>＋</span> <span>New task</span></button></div></header>
 <section id="content" class="content" aria-live="polite"></section>
 </main>
 </div>
+<nav class="dock" aria-label="Quick navigation"><button class="nav" data-view="overview"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Home</button><button class="nav" data-view="tasks"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l2 2 4-5M12 6h9M3 15l2 2 4-5M12 15h9"/></svg>Tasks</button><button class="nav" data-view="targets"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 .01 0M12 7a5 5 0 1 0 .01 0M12 12l8-8M18 6V2M18 6h4"/></svg>Targets</button><button class="nav" data-view="focus"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a8 8 0 1 0 .01 0M10 2h4M18 7l2-2M12 13l3-4"/></svg>Focus</button><button class="nav" data-view="prep"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5zM6 10v6q6 5 12 0v-6M22 8v7"/></svg>Prep</button></nav>
 <div id="mobileBackdrop" class="mobile-backdrop" hidden></div>
 <div class="modal-wrap" id="modal" hidden><div class="modal-backdrop" data-close></div><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div id="modalBody"></div></section></div>
 <div class="toast-area" id="toasts" role="status" aria-live="polite"></div>
+<script src="prep.js" defer></script>
 <script src="app.js" defer></script>
 <script src="cloud.js" defer></script>
+<script src="valley.min.js" async></script>
 </body></html>

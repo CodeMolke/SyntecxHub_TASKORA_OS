@@ -1,0 +1,12 @@
+{
+  "scripts": {
+    "build": "node build-hosting.cjs",
+    "test": "node tests/smoke.mjs && node tests/cloud.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

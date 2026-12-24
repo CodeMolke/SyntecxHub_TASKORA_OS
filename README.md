@@ -73,3 +73,16 @@ These are logic tests using a lightweight DOM stub, not full browser UI automati
 | localStorage | Versioned local workspace + backup |
 | Icons or emojis | Custom UI symbols and clear icon button labels |
 | Responsive layout | Desktop sidebar, mobile navigation, adaptive cards and grids |
+
+## Illustrated dashboard
+
+Run `npm ci` and `npm run build` before previewing a fresh checkout. Rebuild after changes to `valley.js`. Firebase Hosting runs the build automatically during deployment. The generated bundle includes Three.js and its license.
+
+The balloon tracks the percentage of completed tasks. The island responds to pointer movement. Animation stops offscreen and respects reduced-motion preferences. Without WebGL the static mountain artwork stays visible.
+Open Task stars on the overview banner to explore your 12 most recently completed tasks. Select a star for its title and completion date. Press Escape to close. Rebuild after editing sky.js.
+
+## Placement prep
+
+Open Placement prep from the sidebar or Prep on mobile. The daily goal starts at six hours. Completed focus timers count on their scheduled end date. Use the manual log for other study time. The consistency heatmap includes target check-ins, study time, completed non-demo tasks, problems, topics and revisions.
+
+Mark a DSA problem solved, complete a syllabus topic or add a learned topic in Revision. The queue uses gaps of 1, 2, 4 and 7 calendar days after learning or the last review. Reminders appear in the app. Weekly reports compare rolling seven-day periods using local dates and the current daily goal. Editing or deleting entries updates historical totals. Prep data shares workspace sync and JSON backups.

@@ -2,7 +2,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const output = path.join(__dirname, 'dist');
-const files = ['index.html', 'styles.css', 'app.js', 'cloud.js', 'firebase-config.json'];
+require('./bundle.cjs');
+const files = ['index.html', 'styles.css', 'prep.js', 'app.js', 'cloud.js', 'firebase-config.json', 'valley.min.js', 'taskora-48.png', 'taskora-180.png', 'taskora-512.png'];
 fs.mkdirSync(output, { recursive: true });
 for (const entry of fs.readdirSync(output, { withFileTypes: true })) {
   if (!entry.isFile() || !files.includes(entry.name)) {

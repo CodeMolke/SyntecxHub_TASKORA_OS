@@ -21,3 +21,4 @@ taskora-backup-*.json
 # Firebase Hosting cache and generated site
 .firebase/
 /dist/
+/valley.min.js
