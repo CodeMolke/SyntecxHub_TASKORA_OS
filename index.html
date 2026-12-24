@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c100f">
+<meta name="description" content="TASKORA — Your personal command center for tasks, focus and progress.">
+<title>TASKORA — Focus on what matters</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="#overview" aria-label="Taskora home"><span class="brandmark"><i></i><i></i><i></i></span><span>TASKORA<small>PERSONAL WORKSPACE</small></span></a>
+<button class="workspace" id="workspaceBtn"><span class="avatar">S</span><span><strong>My workspace</strong><small>Personal · Local</small></span><span class="right">⌄</span></button>
+<nav aria-label="Main navigation">
+<div class="nav-label">WORKSPACE</div>
+<button class="nav active" data-view="overview"><span class="ico">◈</span> Overview</button>
+<button class="nav" data-view="tasks"><span class="ico">☷</span> All tasks <span id="taskCount" class="nav-count">0</span></button>
+<button class="nav" data-view="board"><span class="ico">▥</span> Kanban board</button>
+<button class="nav" data-view="calendar"><span class="ico">▦</span> Calendar</button>
+<button class="nav" data-view="focus"><span class="ico">◎</span> Focus studio</button>
+<button class="nav" data-view="analytics"><span class="ico">▥</span> Analytics</button>
+<div class="nav-label categories-label">COLLECTIONS</div>
+<div id="categoryNav"></div>
+<button class="nav" id="addCategory"><span class="ico">＋</span> New collection</button>
+</nav>
+<div class="sidebar-bottom">
+<div class="local"><span class="status-dot"></span> Saved on this device</div>
+<button class="nav" data-view="settings"><span class="ico">⚙</span> Settings</button>
+<button class="nav" id="themeBtn"><span class="ico">◐</span> <span id="themeText">Light mode</span></button>
+<div class="foot-brand">Made by Shubham Molke <span>✳</span></div>
+</div>
+</aside>
+<main class="main">
+<header class="topbar"><div class="breadcrumb"><button class="icon-btn mobile-menu" id="menuBtn" aria-label="Open navigation">☰</button><span>Workspace</span><span class="muted">/</span><strong id="crumb">Overview</strong></div><div class="top-actions"><button id="searchBtn" class="search-button"><span>⌕</span><span class="search-label">Search anything</span><kbd>Ctrl K</kbd></button><button class="icon-btn" id="helpBtn" aria-label="Keyboard shortcuts" title="Keyboard shortcuts">?</button><button class="primary compact" id="newTask"><span>＋</span> <span>New task</span></button></div></header>
+<section id="content" class="content" aria-live="polite"></section>
+</main>
+</div>
+<div id="mobileBackdrop" class="mobile-backdrop" hidden></div>
+<div class="modal-wrap" id="modal" hidden><div class="modal-backdrop" data-close></div><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div id="modalBody"></div></section></div>
+<div class="toast-area" id="toasts" role="status" aria-live="polite"></div>
+<script src="app.js" defer></script>
+</body></html>
